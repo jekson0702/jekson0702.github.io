@@ -1,0 +1,13 @@
+{
+  "name": "jekson0702-portfolio",
+  "private": true,
+  "scripts": {
+    "preview": "node scripts/preview.mjs",
+    "sync": "node scripts/sync-appgallery.mjs",
+    "test": "node scripts/check-catalog.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.0",
+    "sharp": "0.35.1"
+  }
+}

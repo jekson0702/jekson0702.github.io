@@ -3,73 +3,197 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Игры Евгения Яковца. Тихий полив, Тихая уборка и Тихий покос — спокойные игры для Android.">
-  <title>Игры · Евгений Яковец</title>
-  <link rel="icon" href="assets/quiet-cleaning.png">
-  <style>
-    *{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f4f8f7;color:#183b34;font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:920px;margin:auto;padding:64px 24px 32px}header{margin-bottom:42px}.eyebrow{margin:0 0 12px;color:#51716a;font-size:14px;letter-spacing:.08em;text-transform:uppercase}h1{font-size:clamp(36px,7vw,56px);line-height:1.1;letter-spacing:-.045em;margin:0 0 16px}header p:last-child{color:#51716a;margin:0}.games{display:grid;gap:24px}.game{display:grid;grid-template-columns:180px 1fr;gap:32px;align-items:center;background:#fff;border:1px solid #dce9e4;border-radius:28px;padding:32px}.game-icon{display:block;width:180px;height:180px;border-radius:36px}h2{margin:0 0 10px;font-size:30px;line-height:1.2;letter-spacing:-.025em}.description{margin:0 0 22px;color:#51716a;max-width:440px}.stores{display:flex;flex-wrap:wrap;gap:12px}.store{display:inline-flex;width:200px;min-height:64px;flex-shrink:0;align-items:center;gap:12px;text-decoration:none;background:#161b1a;color:#fff;padding:10px 20px 10px 12px;border-radius:12px;transition:background .15s}.store:hover{background:#2d403a}.store img{flex-shrink:0;width:40px;height:40px;border-radius:9px}.store small{display:block;font-size:12px;line-height:1.4}.store strong{display:block;font-size:20px;line-height:1.3;font-weight:600}.privacy{margin:18px 0 0;font-size:14px}a{color:#286b56;text-underline-offset:4px}a:focus-visible{outline:3px solid #4b9d7e;outline-offset:5px}footer{margin-top:40px;padding-top:24px;border-top:1px solid #dce9e4;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;color:#51716a;font-size:14px}footer a{overflow-wrap:anywhere}@media(max-width:600px){main{padding:40px 20px 28px}header{margin-bottom:28px}.game{grid-template-columns:1fr;padding:24px;gap:24px;border-radius:24px}.game-icon{width:112px;height:112px;border-radius:24px}h2{font-size:28px}footer{display:block}footer a{display:inline-block;margin-top:8px}}
-  </style>
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="Игры Евгения Яковца для Android. Посмотрите скриншоты и скачайте игры в AppGallery и RuStore.">
+  <title>Игры для Android · Евгений Яковец</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/gallery.js" defer></script>
+  <script src="site.js" defer></script>
 </head>
 <body>
-  <main>
-    <header>
-      <p class="eyebrow">Евгений Яковец · Разработчик игр</p>
-      <h1>Игры без спешки.</h1>
-      <p>Маленькие радости и спокойствие в каждом движении.</p>
-    </header>
-    <section class="games" aria-label="Мои игры">
-      <!-- Для новой игры добавьте ещё одну карточку game; ссылки магазинов находятся внутри карточки. -->
-      <article class="game">
-        <img class="game-icon" src="assets/quiet-watering.png" alt="Иконка игры Тихий полив" width="180" height="180">
-        <div>
-          <h2>Тихий полив</h2>
-          <p class="description">Поливайте растения и наслаждайтесь спокойной заботой о зелёном уголке. Без спешки, в своём темпе.</p>
-          <div class="stores">
-            <a class="store" href="https://appgallery.huawei.com/app/C119951893" aria-label="Скачать Тихий полив в Huawei AppGallery">
-              <img src="assets/appgallery.png" alt="" width="40" height="40">
-              <span><small>Скачать в</small><strong>AppGallery</strong></span>
-            </a>
-          </div>
-          <p class="privacy"><a href="/game-policies/quiet-watering/privacy.html">Политика конфиденциальности</a></p>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 7.4 5.7a1.8 1.8 0 0 0 2.2 0L20.5 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="images" viewBox="0 0 24 24"><rect x="5.5" y="2.5" width="16" height="16" rx="3"/><circle cx="11" cy="8" r="1.5"/><path d="m6 16 3.4-3.4a1.6 1.6 0 0 1 2.2 0l1.4 1.3 3.3-3.3a1.6 1.6 0 0 1 2.3 0l2.8 2.8M2.5 7v11.5a3 3 0 0 0 3 3H17"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3.5 15v3.5a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2V15"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></symbol>
+    <symbol id="android" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 18.8A11 11 0 0 1 6.55 9.6L4.38 5.8a.75.75 0 0 1 1.3-.75l2.23 3.9a11.4 11.4 0 0 1 8.18 0l2.23-3.9a.75.75 0 0 1 1.3.75l-2.17 3.8A11 11 0 0 1 23 18.8zM7 13a1.15 1.15 0 1 0 0 2.3A1.15 1.15 0 1 0 7 13m10 0a1.15 1.15 0 1 0 0 2.3A1.15 1.15 0 1 0 17 13"/></symbol>
+  </svg>
+  <header class="wrap topbar">
+    <a class="brand" href="./" data-en="Yauheni Yakavets">Евгений Яковец</a>
+    <nav aria-label="Навигация" data-label-en="Navigation">
+      <a class="nav-games" href="#games" data-en="Games">Игры</a>
+      <div class="lang" role="group" aria-label="Язык / Language" hidden>
+        <button lang="ru" data-lang="ru" aria-label="Русский">RU</button><span aria-hidden="true">/</span><button lang="en" data-lang="en" aria-label="English">EN</button>
+      </div>
+      <button class="contact" data-open="contact" aria-haspopup="dialog" aria-label="Написать Евгению" data-label-en="Contact Yauheni"><svg aria-hidden="true"><use href="#mail"/></svg><span data-en="Contact">Написать</span></button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <h1 class="sr-only" data-en="Android games by Yauheni Yakavets">Игры Евгения Яковца для Android</h1>
+    <section class="hero" aria-label="Избранные игры" data-label-en="Featured games" aria-roledescription="карусель" tabindex="0" hidden>
+      <div class="scene" aria-hidden="true"></div>
+      <div class="hero-text" aria-live="polite" aria-atomic="true">
+        <p class="platform"><svg aria-hidden="true"><use href="#android"/></svg>Android<span></span><span class="kind"></span></p>
+      </div>
+      <div class="actions">
+        <button class="btn primary" data-open="download-game"><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download">Скачать</span></button>
+        <button class="btn secondary" data-open="gallery"><svg aria-hidden="true"><use href="#images"/></svg><span data-en="Screenshots">Скриншоты</span></button>
+      </div>
+      <div class="slider-nav">
+        <div class="steps" aria-label="Выбрать игру" data-label-en="Choose a game"></div>
+        <div class="arrows">
+          <button class="circle" data-delta="-1" aria-label="Предыдущая игра" data-label-en="Previous game"><svg><use href="#prev"/></svg></button>
+          <button class="circle" data-delta="1" aria-label="Следующая игра" data-label-en="Next game"><svg><use href="#next"/></svg></button>
         </div>
-      </article>
-      <article class="game">
-        <img class="game-icon" src="assets/quiet-cleaning.png" alt="Иконка игры Тихая уборка" width="180" height="180">
-        <div>
-          <h2>Тихая уборка</h2>
-          <p class="description">Наводите порядок, открывайте новые инструменты и превращайте комнаты в уютные чистые пространства. В своём темпе.</p>
-          <div class="stores">
-            <a class="store" href="https://appgallery.cloud.huawei.com/ag/n/app/C119905503" aria-label="Скачать Тихую уборку в Huawei AppGallery">
-              <img src="assets/appgallery.png" alt="" width="40" height="40">
-              <span><small>Скачать в</small><strong>AppGallery</strong></span>
-            </a>
-            <a class="store" href="https://www.rustore.ru/catalog/app/com.quietcleaning.game" aria-label="Скачать Тихую уборку в RuStore">
-              <img src="assets/rustore.svg" alt="" width="40" height="40">
-              <span><small>Скачать в</small><strong>RuStore</strong></span>
-            </a>
-          </div>
-          <p class="privacy"><a href="/game-policies/quiet-cleaning/privacy.html">Политика конфиденциальности</a></p>
-        </div>
-      </article>
-      <article class="game">
-        <img class="game-icon" src="assets/quiet-mowing.png" alt="Иконка игры Тихий покос" width="180" height="180">
-        <div>
-          <h2>Тихий покос</h2>
-          <p class="description">Косите траву и оставляйте за собой аккуратные дорожки. Наслаждайтесь порядком и спокойным ритмом работы.</p>
-          <div class="stores">
-            <a class="store" href="https://appgallery.huawei.com/app/C119866951" aria-label="Скачать Тихий покос в Huawei AppGallery">
-              <img src="assets/appgallery.png" alt="" width="40" height="40">
-              <span><small>Скачать в</small><strong>AppGallery</strong></span>
-            </a>
-          </div>
-          <p class="privacy"><a href="/game-policies/quiet-mowing/privacy.html">Политика конфиденциальности</a></p>
-        </div>
-      </article>
+      </div>
     </section>
-    <footer>
-      <span>© 2026 Евгений Яковец</span>
-      <a href="mailto:yakavets.yauheni@gmail.com">yakavets.yauheni@gmail.com</a>
-    </footer>
+
+    <section id="games" aria-labelledby="catalog-title">
+      <div class="catalog-bar">
+        <h2 id="catalog-title"><span data-en="All games">Все игры</span> <span id="count" aria-live="polite"></span></h2>
+        <div class="tools" hidden>
+          <label class="filter">
+            <select aria-label="Магазин" data-label-en="Store">
+              <option value="" data-en="All stores">Все магазины</option>
+              <option value="appgallery">AppGallery</option>
+              <option value="rustore">RuStore</option>
+            </select>
+            <svg aria-hidden="true"><use href="#down"/></svg>
+          </label>
+          <div class="layout" role="group" aria-label="Вид каталога" data-label-en="Catalog view">
+            <button aria-label="Сетка" data-label-en="Grid" aria-pressed="true" data-view="grid"><svg><use href="#grid"/></svg></button>
+            <button aria-label="Список" data-label-en="List" aria-pressed="false" data-view="list"><svg><use href="#list"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <!-- Android reads the raw HTML. Keep one article, plain h2, img class before local src
+           and a single direct AppGallery link per game. See scripts/check-catalog.mjs. -->
+      <div class="games">
+        <article class="game" id="path-of-rain" data-cover="1">
+          <button class="cover" aria-label="Скриншоты игры «Дорога дождя»">
+            <img class="game-icon" src="assets/path-of-rain.png" alt="Дорога дождя" width="216" height="216">
+          </button>
+          <div class="info">
+            <h2 data-en="Path of Rain">Дорога дождя</h2>
+            <p class="genre" data-en="Puzzle">Головоломка</p>
+            <p class="description" data-en="Guide a rain cloud from flower to flower. You only have a few moves to water each island.">Проложите путь для облачка, чтобы напоить цветы дождём. На каждом острове у вас всего несколько шагов.</p>
+          </div>
+          <div class="stores">
+            <a class="store" href="https://appgallery.huawei.com/app/C120088043?locale=ru_RU"><img src="assets/appgallery.png" alt="">AppGallery</a>
+          </div>
+          <a class="privacy" href="/game-policies/path-of-rain/privacy.html" data-en="Privacy policy">Политика конфиденциальности</a>
+        </article>
+        <article class="game" id="suspicious-suitcase" data-cover="2">
+          <button class="cover" aria-label="Скриншоты игры «Подозрительный чемодан»">
+            <img class="game-icon" src="assets/suspicious-suitcase.png" alt="Подозрительный чемодан" width="512" height="512">
+          </button>
+          <div class="info">
+            <h2 data-en="Suspicious Suitcase">Подозрительный чемодан</h2>
+            <p class="genre" data-en="Simulation">Симулятор</p>
+            <p class="description" data-en="Read the luggage scanner, spot prohibited items and collect rare souvenirs.">Изучайте багаж на экране сканера, находите запрещённые вещи и собирайте редкие сувениры.</p>
+          </div>
+          <div class="stores">
+            <a class="store" href="https://appgallery.huawei.com/app/C120059783?locale=ru_RU"><img src="assets/appgallery.png" alt="">AppGallery</a>
+          </div>
+          <a class="privacy" href="/game-policies/suspicious-suitcase/privacy.html" data-en="Privacy policy">Политика конфиденциальности</a>
+        </article>
+        <article class="game" id="quiet-watering" data-cover="2" data-landscape>
+          <button class="cover" aria-label="Скриншоты игры «Тихий полив»">
+            <img class="game-icon" src="assets/quiet-watering.png" alt="Тихий полив" width="512" height="512">
+          </button>
+          <div class="info">
+            <h2 data-en="Quiet Watering">Тихий полив</h2>
+            <p class="genre" data-en="Simulation">Симулятор</p>
+            <p class="description" data-en="Water the flowers, unlock new gardens and watch every corner come to life.">Поливайте цветы, открывайте новые сады и наблюдайте, как оживает каждый уголок.</p>
+          </div>
+          <div class="stores">
+            <a class="store" href="https://appgallery.huawei.com/app/C119951893?locale=ru_RU"><img src="assets/appgallery.png" alt="">AppGallery</a>
+            <a class="store" href="https://www.rustore.ru/catalog/app/com.yauheniyakavets.quietwatering"><img src="assets/rustore.svg" alt="">RuStore</a>
+          </div>
+          <a class="privacy" href="/game-policies/quiet-watering/privacy.html" data-en="Privacy policy">Политика конфиденциальности</a>
+        </article>
+        <article class="game" id="quiet-cleaning" data-cover="3" data-landscape>
+          <button class="cover" aria-label="Скриншоты игры «Тихая уборка»">
+            <img class="game-icon" src="assets/quiet-cleaning.png" alt="Тихая уборка" width="512" height="512">
+          </button>
+          <div class="info">
+            <h2 data-en="Quiet Cleaning">Тихая уборка</h2>
+            <p class="genre" data-en="Simulation">Симулятор</p>
+            <p class="description" data-en="Make the kitchen shine, visit the bakery and trade your little brush for a floor scrubber.">Отмойте кухню до блеска, загляните в пекарню и смените маленькую щётку на поломоечную машину.</p>
+          </div>
+          <div class="stores">
+            <a class="store" href="https://appgallery.huawei.com/app/C119905503?locale=ru_RU"><img src="assets/appgallery.png" alt="">AppGallery</a>
+            <a class="store" href="https://www.rustore.ru/catalog/app/com.quietcleaning.game"><img src="assets/rustore.svg" alt="">RuStore</a>
+          </div>
+          <a class="privacy" href="/game-policies/quiet-cleaning/privacy.html" data-en="Privacy policy">Политика конфиденциальности</a>
+        </article>
+        <article class="game" id="quiet-mowing" data-cover="1" data-landscape>
+          <button class="cover" aria-label="Скриншоты игры «Тихий покос»">
+            <img class="game-icon" src="assets/quiet-mowing.png" alt="Тихий покос" width="512" height="512">
+          </button>
+          <div class="info">
+            <h2 data-en="Quiet Mowing">Тихий покос</h2>
+            <p class="genre" data-en="Simulation">Симулятор</p>
+            <p class="description" data-en="Cut neat paths through tall grass. Start with garden shears and work your way up to a tractor.">Прокладывайте ровные дорожки в высокой траве. Начните с садовых ножниц и доберитесь до трактора.</p>
+          </div>
+          <div class="stores">
+            <a class="store" href="https://appgallery.huawei.com/app/C119866951?locale=ru_RU"><img src="assets/appgallery.png" alt="">AppGallery</a>
+          </div>
+          <a class="privacy" href="/game-policies/quiet-mowing/privacy.html" data-en="Privacy policy">Политика конфиденциальности</a>
+        </article>
+      </div>
+    </section>
   </main>
+
+  <footer class="wrap">
+    <span data-en="© 2026 Yauheni Yakavets">© 2026 Евгений Яковец</span>
+    <a href="/game-policies/" data-en="Privacy">Конфиденциальность</a>
+    <button data-open="contact" aria-haspopup="dialog">yakavets.yauheni@gmail.com</button>
+  </footer>
+
+  <dialog id="contact" aria-labelledby="contact-heading">
+    <div class="download-bar">
+      <h2 id="contact-heading" data-en="Contact me">Связаться со мной</h2>
+      <button class="circle close" aria-label="Закрыть" data-label-en="Close"><svg><use href="#close"/></svg></button>
+    </div>
+    <input id="email" type="text" readonly value="yakavets.yauheni@gmail.com" aria-label="Электронная почта" data-label-en="Email address">
+    <button id="copy-email" class="btn primary"><svg aria-hidden="true"><use href="#copy"/></svg><span data-en="Copy email address" aria-live="polite">Скопировать адрес</span></button>
+    <p class="copy-help" role="status" hidden data-en="Copy the selected address manually.">Скопируйте выделенный адрес вручную.</p>
+    <a class="email-link" href="mailto:yakavets.yauheni@gmail.com" data-en="Open email app">Открыть почтовое приложение</a>
+  </dialog>
+  <dialog id="download-game" aria-labelledby="download-heading">
+    <div class="download-bar">
+      <h2 id="download-heading"></h2>
+      <button class="circle close" aria-label="Закрыть" data-label-en="Close"><svg><use href="#close"/></svg></button>
+    </div>
+    <p data-en="Download for Android">Скачать для Android</p>
+    <div class="links"></div>
+  </dialog>
+  <dialog id="gallery" aria-labelledby="gallery-heading">
+    <div class="gallery-bar">
+      <h2 id="gallery-heading"></h2>
+      <span class="counter" aria-live="polite"></span>
+      <button class="circle close" aria-label="Закрыть" data-label-en="Close"><svg><use href="#close"/></svg></button>
+    </div>
+    <div class="viewer">
+      <button class="circle" data-delta="-1" aria-label="Предыдущий скриншот" data-label-en="Previous screenshot"><svg><use href="#prev"/></svg></button>
+      <img class="shot" alt="">
+      <button class="circle" data-delta="1" aria-label="Следующий скриншот" data-label-en="Next screenshot"><svg><use href="#next"/></svg></button>
+    </div>
+    <div class="gallery-footer">
+      <div class="thumbs" aria-label="Кадры игры" data-label-en="Screenshots"></div>
+      <div class="links"></div>
+    </div>
+  </dialog>
 </body>
 </html>

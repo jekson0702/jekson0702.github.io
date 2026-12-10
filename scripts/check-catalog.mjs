@@ -1,0 +1,145 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { chromium } from 'playwright-core';
+import sharp from 'sharp';
+
+const site = new URL('../index.html', import.meta.url);
+const html = await readFile(site, 'utf8');
+const expected = {
+  'quiet-watering': ['C119951893', 'Тихий полив'],
+  'quiet-cleaning': ['C119905503', 'Тихая уборка'],
+  'quiet-mowing': ['C119866951', 'Тихий покос'],
+  'path-of-rain': ['C120088043', 'Дорога дождя'],
+  'suspicious-suitcase': ['C120059783', 'Подозрительный чемодан']
+};
+
+// The Kotlin reader only reads 262144 characters, and expects class before a local src.
+assert.ok(html.length < 262144);
+const entries = [...html.matchAll(/<article\b[^>]*>(.*?)<\/article>/gis)].map(([card]) => {
+  const name = card.match(/<h[23]\b[^>]*>(.*?)<\/h[23]>/is)?.[1];
+  const icon = card.match(/<img[^>]*\bclass=["']game-icon["'][^>]*\bsrc=["']\/?(assets\/[a-zA-Z0-9._/-]+)["']/)?.[1];
+  const ids = [...card.matchAll(/href=["']https:\/\/appgallery\.huawei\.com\/app\/(C\d{1,15})(?:\?[^"']*)?["']/g)];
+  assert.equal(ids.length, 1, name);
+  const slug = card.match(/<article\b[^>]*\bid="([a-z-]+)"/)?.[1];
+  assert.ok(slug && name && !name.includes('<'));
+  assert.equal(icon, 'assets/' + slug + '.png');
+  assert.ok(card.includes('/game-policies/' + slug + '/privacy.html'));
+  return { slug, id: ids[0][1], name, icon };
+});
+assert.equal(new Set(entries.map(e => e.id)).size, entries.length);
+assert.equal(new Set(entries.map(e => e.slug)).size, entries.length);
+for (const [slug, [id, name]] of Object.entries(expected)) {
+  assert.ok(entries.some(e => e.slug === slug && e.id === id && e.name === name), slug);
+}
+
+const browser = await chromium.launch({ channel: 'chrome' });
+try {
+  const page = await browser.newPage({ locale: 'ru-RU' });
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.goto(site.href);
+  // The WebView parses an inert template without executing any portfolio JavaScript.
+  const parsed = await page.evaluate(html => {
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    return [...template.content.querySelectorAll('a[href]')].flatMap(link => {
+      const url = new URL(link.getAttribute('href'), 'https://jekson0702.github.io/');
+      if (url.hostname !== 'appgallery.huawei.com') return [];
+      const card = link.closest('article, .game');
+      return [{
+        slug: card.id, id: url.pathname.split('/').pop(),
+        name: card.querySelector('h2,h3').textContent.trim(),
+        icon: card.querySelector('.game-icon').getAttribute('src')
+      }];
+    });
+  }, html);
+  assert.deepEqual(parsed, entries);
+  assert.equal(await page.locator('#quiet-watering a[href*="rustore"]').getAttribute('href'),
+    'https://www.rustore.ru/catalog/app/com.yauheniyakavets.quietwatering');
+  assert.equal(await page.locator('#quiet-cleaning a[href*="rustore"]').getAttribute('href'),
+    'https://www.rustore.ru/catalog/app/com.quietcleaning.game');
+  const media = await page.evaluate(() => appGallery);
+  for (const { slug, id, icon } of entries) {
+    const record = media[slug];
+    assert.equal(record.id, id);
+    const png = await sharp(await readFile(new URL(icon, site))).metadata();
+    assert.ok(png.format === 'png' && png.width === png.height);
+    const landscape = await page.locator('#' + slug).evaluate(el => el.hasAttribute('data-landscape'));
+    for (const [prefix, urls] of [['', record.images], ['en/', record.imagesEn]]) {
+      assert.ok(urls.length > 0);
+      for (const i of urls.keys()) {
+        const file = new URL('assets/screens/' + prefix + slug + '-' + (i + 1) + '.webp', site);
+        const image = await sharp(await readFile(file)).metadata();
+        assert.equal(image.width > image.height, landscape, file.href);
+      }
+    }
+  }
+  assert.equal(await page.locator('html').getAttribute('lang'), 'ru');
+  // Simulate clipboard access without overwriting the developer's clipboard.
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: {
+      async writeText(text) {
+        if (window.denyCopy) throw new Error('Clipboard unavailable');
+        window.testAddress = text;
+      }
+    } });
+  });
+  for (const lang of ['ru', 'en']) {
+    await page.locator('[data-lang=' + lang + ']').click();
+    await page.evaluate(denied => { window.denyCopy = denied; }, lang === 'en');
+    await page.locator('.contact').click();
+    await page.locator('#copy-email').click();
+    if (lang === 'ru') {
+      assert.equal(await page.evaluate(() => window.testAddress), 'yakavets.yauheni@gmail.com');
+    } else {
+      assert.ok(await page.locator('.copy-help').isVisible());
+      assert.ok(await page.locator('#email').evaluate(el => el.selectionEnd - el.selectionStart === el.value.length));
+    }
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [360, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const positions = await page.evaluate(() => {
+        const rect = selector => document.querySelector(selector).getBoundingClientRect();
+        const steps = [...document.querySelectorAll('.steps button')];
+        return steps.reverse().map(step => {
+          step.click();
+          return [rect('.hero').height, rect('.actions').top, rect('.arrows').top, rect('#games').top];
+        });
+      });
+      assert.equal(positions.length, entries.length);
+      for (const position of positions) assert.deepEqual(position, positions[0], lang + ' ' + width);
+    }
+  }
+  assert.equal(await page.locator('#quiet-watering h2').textContent(), 'Quiet Watering');
+  assert.equal(await page.locator('.games a[href*="locale=en_US"]').count(), entries.length);
+  assert.equal(await page.locator('.games a[href$="privacy-en.html"]').count(), entries.length);
+  await page.locator('.hero .secondary').click();
+  assert.match(await page.locator('.shot').getAttribute('src'), /screens\/en\//);
+  await page.keyboard.press('ArrowRight');
+  assert.ok(await page.locator('.shot').evaluate(img => img.decode().then(() => img.naturalWidth > 0)));
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('dialog:visible').count(), 0);
+  const watering = page.locator('#quiet-watering');
+  for (const target of ['.game-icon', 'h2']) {
+    const element = watering.locator(target);
+    assert.equal(await element.evaluate(el => getComputedStyle(el).cursor), 'pointer');
+    await element.click();
+    assert.equal(await page.locator('#gallery[open] h2').textContent(), 'Quiet Watering');
+    await page.keyboard.press('Escape');
+  }
+  await watering.locator('a[href*="rustore"]').evaluate(link => {
+    link.addEventListener('click', event => event.preventDefault(), { once: true });
+    link.click();
+  });
+  assert.equal(await page.locator('dialog[open]').count(), 0);
+  await page.locator('select').selectOption('rustore');
+  assert.ok(await page.locator('#quiet-watering').isVisible());
+  assert.equal(await page.locator('.game:visible:not(:has(a[href*="rustore"]))').count(), 0);
+  await page.locator('[data-view=list]').click();
+  assert.ok(await page.locator('#quiet-cleaning .privacy').isVisible());
+  assert.deepEqual(errors, []);
+  console.log('OK: Android catalog, local images, both languages, cards, stores, gallery and contact');
+} finally {
+  await browser.close();
+}
