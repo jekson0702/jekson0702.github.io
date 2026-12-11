@@ -80,22 +80,22 @@ const appGallery = {
   },
   "quiet-mowing": {
     "id": "C119866951",
-    "icon": "https://appimg-dre.dbankcdn.com/application/icon144/10169/6ce24260e9614adabf4422d73c03136f.png",
+    "icon": "https://appimg-dre.dbankcdn.com/application/icon144/10169/5f1b4a37924b48fea37ba6a6918c1e89.png",
     "images": [
-      "https://appimg-dre.dbankcdn.com/application/screenshut1/10169/6ce24260e9614adabf4422d73c03136f.jpg",
-      "https://appimg-dre.dbankcdn.com/application/screenshut2/10169/6ce24260e9614adabf4422d73c03136f.jpg",
-      "https://appimg-dre.dbankcdn.com/application/screenshut3/10169/6ce24260e9614adabf4422d73c03136f.jpg",
-      "https://appimg-dre.dbankcdn.com/application/screenshut4/10169/6ce24260e9614adabf4422d73c03136f.jpg",
-      "https://appimg-dre.dbankcdn.com/application/screenshut5/10169/6ce24260e9614adabf4422d73c03136f.jpg",
-      "https://appimg-dre.dbankcdn.com/application/screenshut6/10169/6ce24260e9614adabf4422d73c03136f.jpg"
+      "https://appimg-dre.dbankcdn.com/application/screenshut1/10169/5f1b4a37924b48fea37ba6a6918c1e89.jpg",
+      "https://appimg-dre.dbankcdn.com/application/screenshut2/10169/5f1b4a37924b48fea37ba6a6918c1e89.jpg",
+      "https://appimg-dre.dbankcdn.com/application/screenshut3/10169/5f1b4a37924b48fea37ba6a6918c1e89.jpg",
+      "https://appimg-dre.dbankcdn.com/application/screenshut4/10169/5f1b4a37924b48fea37ba6a6918c1e89.jpg",
+      "https://appimg-dre.dbankcdn.com/application/screenshut5/10169/5f1b4a37924b48fea37ba6a6918c1e89.jpg",
+      "https://appimg-dre.dbankcdn.com/application/screenshut6/10169/5f1b4a37924b48fea37ba6a6918c1e89.jpg"
     ],
     "imagesEn": [
-      "https://appimg-dre.dbankcdn.com/application/screenshut1/65/6ce24260e9614adabf4422d73c03136f.jpg",
-      "https://appimg-dre.dbankcdn.com/application/screenshut2/65/6ce24260e9614adabf4422d73c03136f.jpg",
-      "https://appimg-dre.dbankcdn.com/application/screenshut3/65/6ce24260e9614adabf4422d73c03136f.jpg",
-      "https://appimg-dre.dbankcdn.com/application/screenshut4/65/6ce24260e9614adabf4422d73c03136f.jpg",
-      "https://appimg-dre.dbankcdn.com/application/screenshut5/65/6ce24260e9614adabf4422d73c03136f.jpg",
-      "https://appimg-dre.dbankcdn.com/application/screenshut6/65/6ce24260e9614adabf4422d73c03136f.jpg"
+      "https://appimg-dre.dbankcdn.com/application/screenshut1/65/5f1b4a37924b48fea37ba6a6918c1e89.jpg",
+      "https://appimg-dre.dbankcdn.com/application/screenshut2/65/5f1b4a37924b48fea37ba6a6918c1e89.jpg",
+      "https://appimg-dre.dbankcdn.com/application/screenshut3/65/5f1b4a37924b48fea37ba6a6918c1e89.jpg",
+      "https://appimg-dre.dbankcdn.com/application/screenshut4/65/5f1b4a37924b48fea37ba6a6918c1e89.jpg",
+      "https://appimg-dre.dbankcdn.com/application/screenshut5/65/5f1b4a37924b48fea37ba6a6918c1e89.jpg",
+      "https://appimg-dre.dbankcdn.com/application/screenshut6/65/5f1b4a37924b48fea37ba6a6918c1e89.jpg"
     ]
   }
 };
