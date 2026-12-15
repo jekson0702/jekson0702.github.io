@@ -6,31 +6,33 @@ import sharp from 'sharp';
 const site = new URL('../index.html', import.meta.url);
 const html = await readFile(site, 'utf8');
 const expected = {
-  'foxstep': ['C120230253', 'Лисий след'],
-  'quiet-watering': ['C119951893', 'Тихий полив'],
-  'quiet-cleaning': ['C119905503', 'Тихая уборка'],
-  'quiet-mowing': ['C119866951', 'Тихий покос'],
-  'path-of-rain': ['C120088043', 'Дорога дождя'],
-  'suspicious-suitcase': ['C120059783', 'Подозрительный чемодан']
+  'foxstep': ['C120230253', 'Лисий след', 'Foxstep'],
+  'quiet-watering': ['C119951893', 'Тихий полив', 'Quiet Watering'],
+  'quiet-cleaning': ['C119905503', 'Тихая уборка', 'Quiet Cleaning'],
+  'quiet-mowing': ['C119866951', 'Тихий покос', 'Quiet Mowing'],
+  'path-of-rain': ['C120088043', 'Дорога дождя', 'Path of Rain'],
+  'suspicious-suitcase': ['C120059783', 'Подозрительный чемодан', 'Suspicious Suitcase']
 };
 
 // The Kotlin reader only reads 262144 characters, and expects class before a local src.
 assert.ok(html.length < 262144);
 const entries = [...html.matchAll(/<article\b[^>]*>(.*?)<\/article>/gis)].map(([card]) => {
-  const name = card.match(/<h[23]\b[^>]*>(.*?)<\/h[23]>/is)?.[1];
+  const heading = card.match(/<h[23]\b([^>]*)>(.*?)<\/h[23]>/is);
+  const name = heading?.[2];
+  const nameEn = heading?.[1].match(/\sdata-en="([^"]+)"/i)?.[1];
   const icon = card.match(/<img[^>]*\bclass=["']game-icon["'][^>]*\bsrc=["']\/?(assets\/[a-zA-Z0-9._/-]+)["']/)?.[1];
   const ids = [...card.matchAll(/href=["']https:\/\/appgallery\.huawei\.com\/app\/(C\d{1,15})(?:\?[^"']*)?["']/g)];
   assert.equal(ids.length, 1, name);
   const slug = card.match(/<article\b[^>]*\bid="([a-z-]+)"/)?.[1];
-  assert.ok(slug && name && !name.includes('<'));
+  assert.ok(slug && name && nameEn && !name.includes('<'));
   assert.equal(icon, 'assets/' + slug + '.png');
   assert.ok(card.includes('/game-policies/' + slug + '/privacy.html'));
-  return { slug, id: ids[0][1], name, icon };
+  return { slug, id: ids[0][1], name, nameEn, icon };
 });
 assert.equal(new Set(entries.map(e => e.id)).size, entries.length);
 assert.equal(new Set(entries.map(e => e.slug)).size, entries.length);
-for (const [slug, [id, name]] of Object.entries(expected)) {
-  assert.ok(entries.some(e => e.slug === slug && e.id === id && e.name === name), slug);
+for (const [slug, [id, name, nameEn]] of Object.entries(expected)) {
+  assert.ok(entries.some(e => e.slug === slug && e.id === id && e.name === name && e.nameEn === nameEn), slug);
 }
 
 const browser = await chromium.launch({ channel: 'chrome' });
@@ -50,6 +52,7 @@ try {
       return [{
         slug: card.id, id: url.pathname.split('/').pop(),
         name: card.querySelector('h2,h3').textContent.trim(),
+        nameEn: card.querySelector('h2,h3').getAttribute('data-en'),
         icon: card.querySelector('.game-icon').getAttribute('src')
       }];
     });
@@ -76,6 +79,8 @@ try {
     }
   }
   assert.equal(await page.locator('html').getAttribute('lang'), 'ru');
+  const home = 'https://jekson0702.github.io/';
+  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), home);
   // Simulate clipboard access without overwriting the developer's clipboard.
   await page.evaluate(() => {
     Object.defineProperty(navigator, 'clipboard', { value: {
@@ -145,6 +150,19 @@ try {
   assert.equal(await page.locator('.game:visible:not(:has(a[href*="rustore"]))').count(), 0);
   await page.locator('[data-view=list]').click();
   assert.ok(await page.locator('#quiet-cleaning .privacy').isVisible());
+  for (const lang of ['en', 'ru']) {
+    await page.goto(site.href + '?lang=' + lang);
+    const url = home + '?lang=' + lang;
+    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), url);
+    assert.equal(await page.locator('.hero').getAttribute('data-game'), 'foxstep');
+    const data = await page.locator('script[type="application/ld+json"]').evaluateAll(
+      scripts => scripts.map(script => JSON.parse(script.textContent)));
+    const catalog = data.find(item => item['@type'] === 'CollectionPage');
+    assert.equal(catalog.url, url);
+    assert.equal(catalog.inLanguage, lang);
+    assert.deepEqual(catalog.hasPart.map(game => game.name), entries.map(e => lang === 'ru' ? e.name : e.nameEn));
+    assert.deepEqual(catalog.hasPart.map(game => game.image), entries.map(e => home + e.icon));
+  }
   assert.deepEqual(errors, []);
   console.log('OK: Android catalog, local images, both languages, cards, stores, gallery and contact');
 } finally {

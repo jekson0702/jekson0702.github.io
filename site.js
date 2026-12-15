@@ -19,9 +19,38 @@ let slide = 0;
 const languageButtons = document.querySelectorAll('[data-lang]');
 const texts = [...document.querySelectorAll('[data-en]')].map(el => [el, el.textContent]);
 const labels = [...document.querySelectorAll('[data-label-en]')].map(el => [el, el.getAttribute('aria-label')]);
-const description = document.querySelector('meta[name=description]');
-const ruDescription = description.content;
-const ruTitle = document.title;
+const metaTexts = [...document.querySelectorAll('meta[data-content-en]')].map(el => [el, el.content]);
+const canonical = document.createElement('link');
+canonical.rel = 'canonical';
+const catalogSchema = document.createElement('script');
+catalogSchema.type = 'application/ld+json';
+document.head.append(canonical, catalogSchema);
+
+function updateSearchMetadata(lang) {
+  // Both explicit languages share one HTML file. Keep the automatic homepage at its own URL.
+  const variant = new URLSearchParams(location.search).has('lang') ? lang : 'x-default';
+  canonical.href = document.querySelector('link[hreflang="' + variant + '"]').href;
+  for (const [el, ru] of metaTexts) el.content = english ? el.dataset.contentEn : ru;
+
+  // Use the same localized cards as the page, without adding store links to the Android feed.
+  catalogSchema.textContent = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    url: canonical.href,
+    name: document.title,
+    inLanguage: lang,
+    hasPart: cards.map(card => ({
+      '@type': 'VideoGame',
+      name: titleOf(card),
+      author: { '@id': new URL('/#author', canonical.href).href },
+      genre: card.querySelector('.genre').textContent,
+      description: card.querySelector('.description').textContent,
+      gamePlatform: 'Android',
+      image: new URL(card.querySelector('.game-icon').getAttribute('src'), canonical.href).href,
+      sameAs: [...card.querySelectorAll('.store')].map(link => link.href)
+    }))
+  });
+}
 
 function chooseLanguage() {
   const explicit = new URLSearchParams(location.search).get('lang');
@@ -40,8 +69,6 @@ function chooseLanguage() {
 function setLanguage(lang) {
   english = lang === 'en';
   document.documentElement.lang = lang;
-  document.title = english ? 'Android games · Yauheni Yakavets' : ruTitle;
-  description.content = english ? 'Explore Android games by Yauheni Yakavets. View screenshots and download games on AppGallery and RuStore.' : ruDescription;
   hero.setAttribute('aria-roledescription', english ? 'carousel' : 'карусель');
   for (const [el, ru] of texts) el.textContent = english ? el.dataset.en : ru;
   for (const [el, ru] of labels) el.setAttribute('aria-label', english ? el.dataset.labelEn : ru);
@@ -61,6 +88,7 @@ function setLanguage(lang) {
       card.querySelector('.image-count').lastChild.textContent = total(card);
     }
   });
+  updateSearchMetadata(lang);
   if (selected) {
     buildSlides();
     feature(selected);
