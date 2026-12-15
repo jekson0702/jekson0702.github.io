@@ -30,9 +30,9 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/yy.svg">
   <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <script src="assets/gallery.js" defer></script>
-  <script src="site.js" defer></script>
+  <script src="site.js?v=2" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -214,6 +214,32 @@
     </div>
     <p data-en="Download for Android">Скачать для Android</p>
     <div class="links"></div>
+  </dialog>
+  <dialog id="game-details" aria-labelledby="details-heading" aria-describedby="details-description">
+    <div class="details-header">
+      <img class="details-icon" alt="" width="84" height="84">
+      <div>
+        <h2 id="details-heading"></h2>
+        <div class="platform"><svg aria-hidden="true"><use href="#android"/></svg>Android<span></span><span class="kind"></span></div>
+      </div>
+      <button class="circle close" aria-label="Закрыть" data-label-en="Close" autofocus><svg><use href="#close"/></svg></button>
+    </div>
+    <p id="details-description">
+      <span class="intro"></span>
+      <span hidden data-more="foxstep" data-en="The trail lasts just one turn. Plan who moves first, then try a new puzzle each day after completing the first world.">След остаётся всего на один ход, поэтому важно решить, кто пойдёт первым. Пройдите первый мир, чтобы каждый день открывать новую головоломку.</span>
+      <span hidden data-more="path-of-rain" data-en="Use the sun to melt ice and the wind to turn the mill. Spend the coins you earn on a cherry tree or a lantern for your garden.">Растопите лёд солнечным лучом и направьте ветер на крылья мельницы. На заработанные монеты посадите в саду вишню или поставьте фонарик у чайного домика.</span>
+      <span hidden data-more="suspicious-suitcase" data-en="Each shift brings a new list of items to look for. Open a bag for a closer look or send it on its way. An unnecessary inspection can cost you points.">В каждой смене свой список запретов. Решите, открыть чемодан для проверки или отправить его дальше. За лишний досмотр можно потерять очки.</span>
+      <span hidden data-more="quiet-watering" data-en="Trace a heart through the daisies with your watering can. Spend coins on wider tools to bring a whole row of sunflowers to life in a single pass.">Попробуйте нарисовать лейкой сердечко на поляне ромашек. За монеты можно увеличить ширину полива и за один проход оживить целый ряд подсолнухов.</span>
+      <span hidden data-more="quiet-cleaning" data-en="Wipe away coffee spills in the café and flour in the bakery. Each patch you clean earns coins for new tools, like a steam mop.">В кафе вас ждут пятна от кофе, а в пекарне — мучная пыль. За каждый чистый участок вы получаете монеты. Накопите на паровую швабру, чтобы быстрее справляться с пятнами.</span>
+      <span hidden data-more="quiet-mowing" data-en="Each blade of grass earns you coins. Upgrade your mower for a wider cut, then take it from the apple orchard to the meadow by the old mill.">Каждая скошенная травинка приносит монеты. Увеличьте ширину покоса и испытайте новую косилку в яблоневом саду или у мельницы на закате.</span>
+    </p>
+    <div class="links"></div>
+    <div class="preview-bar">
+      <h3 id="previews-heading" data-en="Screenshots">Скриншоты</h3>
+      <button class="circle" data-delta="-1" aria-label="Предыдущие скриншоты" data-label-en="Previous screenshots"><svg><use href="#prev"/></svg></button>
+      <button class="circle" data-delta="1" aria-label="Следующие скриншоты" data-label-en="Next screenshots"><svg><use href="#next"/></svg></button>
+    </div>
+    <div class="previews" role="group" aria-labelledby="previews-heading"></div>
   </dialog>
   <dialog id="gallery" aria-labelledby="gallery-heading">
     <div class="gallery-bar">

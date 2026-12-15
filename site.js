@@ -4,6 +4,8 @@ const hero = document.querySelector('.hero');
 const catalog = document.querySelector('.games');
 const cards = [...catalog.querySelectorAll('.game')];
 const filter = document.querySelector('.filter select');
+const details = document.getElementById('game-details');
+const previews = details.querySelector('.previews');
 const viewer = document.querySelector('#gallery');
 const steps = hero.querySelector('.steps');
 const copy = hero.querySelector('.hero-text');
@@ -76,7 +78,7 @@ function setLanguage(lang) {
   cards.forEach((card, index) => {
     const title = titleOf(card);
     card.querySelector('.game-icon').alt = title;
-    card.querySelector('.cover').setAttribute('aria-label', english ? 'Screenshots of ' + title : 'Скриншоты игры «' + title + '»');
+    card.querySelector('.cover').setAttribute('aria-label', english ? 'About ' + title : 'Об игре «' + title + '»');
     const policy = card.querySelector('.privacy');
     policy.href = '/game-policies/' + card.id + (english ? '/privacy-en.html' : '/privacy.html');
     const galleryLink = card.querySelector('.store[href*="appgallery.huawei.com"]');
@@ -180,30 +182,59 @@ function showFrame(index) {
   thumbs.scrollLeft = active.offsetLeft - (thumbs.clientWidth - active.clientWidth) / 2;
 }
 
+function screenshotButtons(card, onSelect) {
+  return Array.from({ length: total(card) }, (_, index) => {
+    const label = (english ? 'Screenshot ' : 'Скриншот ') + (index + 1);
+    const button = makeButton(label, () => onSelect(index));
+    const image = new Image();
+    image.src = frame(card, index + 1);
+    image.alt = '';
+    button.append(image);
+    return button;
+  });
+}
+
+const [previousPreviews, nextPreviews] = details.querySelectorAll('[data-delta]');
+function updatePreviewArrows() {
+  previousPreviews.disabled = previews.scrollLeft <= 1;
+  nextPreviews.disabled = previews.scrollLeft + previews.clientWidth >= previews.scrollWidth - 1;
+}
+previews.addEventListener('scroll', updatePreviewArrows);
+window.addEventListener('resize', () => {
+  if (details.open) updatePreviewArrows();
+});
+for (const arrow of [previousPreviews, nextPreviews]) {
+  arrow.onclick = () => previews.scrollBy({ left: Number(arrow.dataset.delta) * previews.clientWidth });
+}
+
+function showDetails(card) {
+  details.querySelector('.details-icon').src = card.querySelector('.game-icon').src;
+  details.querySelector('.kind').textContent = card.querySelector('.genre').textContent;
+  details.querySelector('.intro').textContent = card.querySelector('.description').textContent;
+  for (const text of details.querySelectorAll('[data-more]')) text.hidden = text.dataset.more !== card.id;
+  details.classList.toggle('wide', card.hasAttribute('data-landscape'));
+  const buttons = screenshotButtons(card, index => openPanel('gallery', card, index));
+  for (const button of buttons) button.setAttribute('aria-haspopup', 'dialog');
+  previews.replaceChildren(...buttons);
+  details.showModal();
+  details.scrollTop = 0;
+  previews.scrollTo({ left: 0, behavior: 'instant' });
+  updatePreviewArrows();
+}
+
 function openPanel(id, card, start = 0) {
   const panel = document.getElementById(id);
-  if (card) {
-    panel.querySelector('h2').textContent = titleOf(card);
-    const links = panel.querySelector('.links');
-    links.replaceChildren(...[...card.querySelectorAll('.store')].map(link => link.cloneNode(true)));
-    if (id === 'gallery') {
-      viewed = card;
-      viewer.classList.toggle('wide', card.hasAttribute('data-landscape'));
-      thumbs.replaceChildren();
-      for (let i = 0; i < total(card); i++) {
-        const button = makeButton((english ? 'Screenshot ' : 'Скриншот ') + (i + 1), () => showFrame(i));
-        const image = new Image();
-        image.src = frame(card, i + 1);
-        image.alt = '';
-        button.append(image);
-        thumbs.append(button);
-      }
-    } else {
-      links.append(card.querySelector('.privacy').cloneNode(true));
-    }
-  }
-  panel.showModal();
-  if (id === 'gallery') showFrame(start);
+  if (!card) return panel.showModal();
+  panel.querySelector('h2').textContent = titleOf(card);
+  const links = card.querySelectorAll(panel === viewer ? '.store' : '.store, .privacy');
+  panel.querySelector('.links').replaceChildren(...Array.from(links, link => link.cloneNode(true)));
+  if (panel === details) return showDetails(card);
+  if (panel !== viewer) return panel.showModal();
+  viewed = card;
+  viewer.classList.toggle('wide', card.hasAttribute('data-landscape'));
+  thumbs.replaceChildren(...screenshotButtons(card, showFrame));
+  viewer.showModal();
+  showFrame(start);
 }
 
 for (const dialog of document.querySelectorAll('dialog')) {
@@ -300,7 +331,9 @@ if (typeof appGallery !== 'undefined' &&
     // Keep the native keyboard button and extend its pointer target to the card.
     // Store and privacy links have their own destinations.
     card.onclick = event => {
-      if (!event.target.closest('a')) openPanel('gallery', card);
+      if (event.target.closest('a')) return;
+      cover.focus({ preventScroll: true });
+      openPanel('game-details', card);
     };
     const hint = document.createElement('span');
     hint.className = 'image-count';

@@ -133,11 +133,14 @@ try {
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('dialog:visible').count(), 0);
   const watering = page.locator('#quiet-watering');
+  const details = page.locator('#game-details[open]');
+  const destinations = root => root.locator('a').evaluateAll(links => links.map(link => link.href));
   for (const target of ['.game-icon', 'h2']) {
     const element = watering.locator(target);
     assert.equal(await element.evaluate(el => getComputedStyle(el).cursor), 'pointer');
     await element.click();
-    assert.equal(await page.locator('#gallery[open] h2').textContent(), 'Quiet Watering');
+    assert.equal(await details.locator('h2').textContent(), 'Quiet Watering');
+    assert.equal(await page.locator('#gallery[open]').count(), 0);
     await page.keyboard.press('Escape');
   }
   await watering.locator('a[href*="rustore"]').evaluate(link => {
@@ -150,6 +153,14 @@ try {
   assert.equal(await page.locator('.game:visible:not(:has(a[href*="rustore"]))').count(), 0);
   await page.locator('[data-view=list]').click();
   assert.ok(await page.locator('#quiet-cleaning .privacy').isVisible());
+  await watering.locator('.cover').press('Enter');
+  assert.equal(await details.locator('.store').count(), 2);
+  await details.locator('.previews button').nth(1).click();
+  assert.equal(await page.locator('#gallery[open] .shot').getAttribute('src'), 'assets/screens/en/quiet-watering-2.webp');
+  await page.keyboard.press('Escape');
+  assert.ok(await details.isVisible());
+  await details.locator('.close').click();
+  assert.ok(await watering.locator('.cover').evaluate(el => el === document.activeElement));
   for (const lang of ['en', 'ru']) {
     await page.goto(site.href + '?lang=' + lang);
     const url = home + '?lang=' + lang;
@@ -162,6 +173,20 @@ try {
     assert.equal(catalog.inLanguage, lang);
     assert.deepEqual(catalog.hasPart.map(game => game.name), entries.map(e => lang === 'ru' ? e.name : e.nameEn));
     assert.deepEqual(catalog.hasPart.map(game => game.image), entries.map(e => home + e.icon));
+    await page.setViewportSize(lang === 'ru' ? { width: 360, height: 740 } : { width: 1280, height: 800 });
+    for (const { slug, icon } of entries) {
+      const card = page.locator('#' + slug);
+      await card.locator('.cover').click();
+      assert.equal(await details.locator('h2').textContent(), await card.locator('h2').textContent());
+      assert.equal(await details.locator('.kind').textContent(), await card.locator('.genre').textContent());
+      assert.equal(await details.locator('.details-icon').evaluate(img => img.src), new URL(icon, site).href);
+      assert.equal(await details.locator('.intro').textContent(), await card.locator('.description').textContent());
+      assert.equal(await details.locator('[data-more]:visible').getAttribute('data-more'), slug);
+      assert.deepEqual(await destinations(details), await destinations(card));
+      assert.equal(await details.locator('.previews button').count(), media[slug][lang === 'ru' ? 'images' : 'imagesEn'].length);
+      assert.ok(await details.evaluate(el => el.scrollWidth === el.clientWidth));
+      await page.keyboard.press('Escape');
+    }
   }
   assert.deepEqual(errors, []);
   console.log('OK: Android catalog, local images, both languages, cards, stores, gallery and contact');
