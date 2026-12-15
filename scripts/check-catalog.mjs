@@ -6,6 +6,7 @@ import sharp from 'sharp';
 const site = new URL('../index.html', import.meta.url);
 const html = await readFile(site, 'utf8');
 const expected = {
+  'foxstep': ['C120230253', 'Лисий след'],
   'quiet-watering': ['C119951893', 'Тихий полив'],
   'quiet-cleaning': ['C119905503', 'Тихая уборка'],
   'quiet-mowing': ['C119866951', 'Тихий покос'],
@@ -86,6 +87,12 @@ try {
   });
   for (const lang of ['ru', 'en']) {
     await page.locator('[data-lang=' + lang + ']').click();
+    assert.equal(await page.locator('.hero').getAttribute('data-game'), 'foxstep');
+    assert.equal(await page.locator('.hero h2.active').textContent(), lang === 'ru' ? 'Лисий след' : 'Foxstep');
+    await page.locator('.hero .primary').click();
+    assert.equal(await page.locator('#download-game .store').getAttribute('href'),
+      'https://appgallery.huawei.com/app/C120230253?locale=' + (lang === 'ru' ? 'ru_RU' : 'en_US'));
+    await page.keyboard.press('Escape');
     await page.evaluate(denied => { window.denyCopy = denied; }, lang === 'en');
     await page.locator('.contact').click();
     await page.locator('#copy-email').click();

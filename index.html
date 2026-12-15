@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#101014">
   <meta name="description" content="Игры Евгения Яковца для Android. Посмотрите скриншоты и скачайте игры в AppGallery и RuStore.">
   <title>Игры для Android · Евгений Яковец</title>
-  <link rel="icon" href="assets/mark.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/yy.svg">
   <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="assets/gallery.js" defer></script>
@@ -79,6 +79,20 @@
       <!-- Android reads the raw HTML. Keep one article, plain h2, img class before local src
            and a single direct AppGallery link per game. See scripts/check-catalog.mjs. -->
       <div class="games">
+        <article class="game" id="foxstep" data-cover="1">
+          <button class="cover" aria-label="Скриншоты игры «Лисий след»">
+            <img class="game-icon" src="assets/foxstep.png" alt="Лисий след" width="384" height="384">
+          </button>
+          <div class="info">
+            <h2 data-en="Foxstep">Лисий след</h2>
+            <p class="genre" data-en="Puzzle">Головоломка</p>
+            <p class="description" data-en="Guide the fox across the stones. Her glowing tracks show the owl where to turn to reach the Moon Nest.">Проведите лису по камням. Её светящиеся следы помогут сове вовремя свернуть к Лунному гнезду.</p>
+          </div>
+          <div class="stores">
+            <a class="store" href="https://appgallery.huawei.com/app/C120230253?locale=ru_RU"><img src="assets/appgallery.png" alt="">AppGallery</a>
+          </div>
+          <a class="privacy" href="/game-policies/foxstep/privacy.html" data-en="Privacy policy">Политика конфиденциальности</a>
+        </article>
         <article class="game" id="path-of-rain" data-cover="1">
           <button class="cover" aria-label="Скриншоты игры «Дорога дождя»">
             <img class="game-icon" src="assets/path-of-rain.png" alt="Дорога дождя" width="216" height="216">

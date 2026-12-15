@@ -3,7 +3,6 @@
 const hero = document.querySelector('.hero');
 const catalog = document.querySelector('.games');
 const cards = [...catalog.querySelectorAll('.game')];
-const featured = [...cards].sort((a, b) => Number(b.id === 'quiet-watering') - Number(a.id === 'quiet-watering'));
 const filter = document.querySelector('.filter select');
 const viewer = document.querySelector('#gallery');
 const steps = hero.querySelector('.steps');
@@ -47,7 +46,7 @@ function setLanguage(lang) {
   for (const [el, ru] of texts) el.textContent = english ? el.dataset.en : ru;
   for (const [el, ru] of labels) el.setAttribute('aria-label', english ? el.dataset.labelEn : ru);
   for (const button of languageButtons) button.setAttribute('aria-pressed', button.dataset.lang === lang);
-  featured.forEach((card, index) => {
+  cards.forEach((card, index) => {
     const title = titleOf(card);
     card.querySelector('.game-icon').alt = title;
     card.querySelector('.cover').setAttribute('aria-label', english ? 'Screenshots of ' + title : 'Скриншоты игры «' + title + '»');
@@ -97,7 +96,7 @@ function choose(buttons, index) {
 // determines each row's height, including after a resize or language change.
 function buildSlides() {
   copy.replaceChildren(copy.querySelector('.platform'));
-  for (const card of featured) {
+  for (const card of cards) {
     const heading = document.createElement('h2');
     heading.textContent = titleOf(card);
     heading.classList.toggle('long', heading.textContent.length > 16);
@@ -138,7 +137,7 @@ function feature(card) {
     item.classList.toggle('active', item.dataset.slide === card.id);
   }
   hero.querySelector('.kind').textContent = card.querySelector('.genre').textContent;
-  choose(steps, featured.indexOf(card));
+  choose(steps, cards.indexOf(card));
 }
 
 function showFrame(index) {
@@ -265,7 +264,7 @@ document.querySelector('.tools').hidden = false;
 
 if (typeof appGallery !== 'undefined' &&
     cards.every(card => appGallery[card.id]?.images?.length && appGallery[card.id]?.imagesEn?.length)) {
-  for (const card of featured) {
+  for (const card of cards) {
     const button = makeButton(titleOf(card), () => feature(card));
     steps.append(button);
     const cover = card.querySelector('.cover');
@@ -282,8 +281,8 @@ if (typeof appGallery !== 'undefined' &&
     cover.append(hint);
   }
   buildSlides();
-  feature(featured[0]);
-  controls(hero, delta => feature(featured[(featured.indexOf(selected) + delta + featured.length) % featured.length]));
+  feature(cards[0]);
+  controls(hero, delta => feature(cards[(cards.indexOf(selected) + delta + cards.length) % cards.length]));
   controls(viewer, delta => showFrame(slide + delta));
   hero.hidden = false;
   document.body.classList.add('interactive');
