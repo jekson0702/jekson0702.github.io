@@ -89,6 +89,9 @@ nav button:hover, nav a:hover, footer a:hover, footer button:hover { color: whit
 .platform span:empty { background: #d6cde1aa; width: 4px; height: 4px; border-radius: 50%; margin: 0 3px }
 .hero h2 { grid-area: 2 / 1; align-self: center; font-size: min(13.5cqw,70px); line-height: 1.08; font-weight: 800; letter-spacing: -.042em; margin: 12px 0 14px; color: white }
 .hero h2.long { font-size: min(8.15cqw,42px); text-wrap: balance }
+@media (min-width: 641px) {
+  .hero h2[data-slide="quiet-watering"] { font-size: min(12cqw,63px) }
+}
 .summary { grid-area: 3 / 1; color: #dfdce8; font-size: clamp(16px, 1.4vw, 18px); line-height: 1.6; max-width: 430px; text-wrap: pretty }
 .actions { gap: 12px; margin-top: 30px }
 .btn { min-height: 50px; border-radius: 14px; padding: 0 24px; font-size: 16px; font-weight: 750; letter-spacing: -.015em }

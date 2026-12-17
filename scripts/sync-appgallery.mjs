@@ -4,6 +4,7 @@ import sharp from 'sharp';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
+import { readListing } from './appgallery-listing.mjs';
 
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 const browser = await chromium.launch({ channel: 'chrome' });
@@ -11,7 +12,8 @@ const context = await browser.newContext({ locale: 'ru-RU' });
 const english = await browser.newContext({ locale: 'en-US' });
 const files = new Map();
 
-async function listing({ id, title, href }, en = false) {
+async function listing(game, en = false) {
+  const { id, href } = game;
   const page = await (en ? english : context).newPage();
   try {
     // Read the store's public detail response, never the recommended games underneath.
@@ -20,18 +22,17 @@ async function listing({ id, title, href }, en = false) {
         if (!r.ok() || !r.url().includes('/uowap/index')) return false;
         const body = await r.json().catch(() => null);
         return body?.layoutData?.some(row =>
-          row.layoutName === 'detailhiddencard' && row.dataList[0].appid === id);
+          row.layoutName === 'detailhiddencard' && row.dataList?.[0]?.appid === id);
       }, { timeout: 90000 }),
       page.goto(en ? href.replace('ru_RU', 'en_US') : href, { waitUntil: 'commit', timeout: 60000 })
     ]);
     const { layoutData } = await response.json();
-    const section = name => layoutData.find(row => row.layoutName === name)?.dataList[0];
-    const { name, icon } = section('detailhiddencard');
-    const { images } = section('detailscreencard');
-    if (!en) assert.equal(name, title);
-    else assert.match(name, /[A-Za-z]/);
-    assert.ok(Array.isArray(images) && images.length > 0 && images.length <= 30);
-    return { id, icon, images };
+    const { name, renamed, media } = readListing(layoutData, game, en);
+    if (renamed) {
+      console.warn(`::warning file=index.html::Review ${en ? 'English' : 'Russian'} title for ${id}. AppGallery name changed.`);
+      console.warn('Catalog / AppGallery:', JSON.stringify([en ? game.titleEn : game.title, name]));
+    }
+    return media;
   } finally {
     await page.close();
   }
@@ -67,6 +68,7 @@ try {
       return {
         slug: article.id, href, id: new URL(href).pathname.split('/').pop(),
         title: article.querySelector('h2').textContent,
+        titleEn: article.querySelector('h2').dataset.en,
         landscape: article.hasAttribute('data-landscape')
       };
     });

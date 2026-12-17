@@ -2,17 +2,34 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
 import sharp from 'sharp';
+import { readListing } from './appgallery-listing.mjs';
 
 const site = new URL('../index.html', import.meta.url);
 const html = await readFile(site, 'utf8');
 const expected = {
   'foxstep': ['C120230253', 'Лисий след', 'Foxstep'],
-  'quiet-watering': ['C119951893', 'Тихий полив', 'Quiet Watering'],
+  'quiet-watering': ['C119951893', 'Мой уютный сад', 'Cozy Garden Days'],
   'quiet-cleaning': ['C119905503', 'Тихая уборка', 'Quiet Cleaning'],
   'quiet-mowing': ['C119866951', 'Тихий покос', 'Quiet Mowing'],
   'path-of-rain': ['C120088043', 'Дорога дождя', 'Path of Rain'],
   'suspicious-suitcase': ['C120059783', 'Подозрительный чемодан', 'Suspicious Suitcase']
 };
+
+// A store rename is informational. A different app must never supply this game's images.
+const garden = { slug: 'quiet-watering', id: 'C119951893', title: 'Тихий полив', titleEn: 'Quiet Watering' };
+const listing = overrides => [
+  { layoutName: 'detailhiddencard', dataList: [{
+    appid: garden.id, package: 'com.yauheniyakavets.quietwatering', name: 'Мой уютный сад', icon: 'icon.png', ...overrides
+  }] },
+  { layoutName: 'detailscreencard', dataList: [{ images: ['screen.jpg'] }] }
+];
+const gardenListing = readListing(listing(), garden);
+assert.ok(gardenListing.renamed);
+assert.deepEqual(gardenListing.media, { id: garden.id, icon: 'icon.png', images: ['screen.jpg'] });
+assert.ok(readListing(listing({ name: 'Cozy Garden Days' }), garden, true).renamed);
+assert.equal(readListing(listing({ name: 'Quiet watering' }), garden, true).renamed, false);
+assert.throws(() => readListing(listing({ appid: 'C999' }), garden), /Unexpected AppGallery ID/);
+assert.throws(() => readListing(listing({ package: 'com.example.other' }), garden), /Unexpected Android package/);
 
 // The Kotlin reader only reads 262144 characters, and expects class before a local src.
 assert.ok(html.length < 262144);
@@ -123,7 +140,7 @@ try {
       for (const position of positions) assert.deepEqual(position, positions[0], lang + ' ' + width);
     }
   }
-  assert.equal(await page.locator('#quiet-watering h2').textContent(), 'Quiet Watering');
+  assert.equal(await page.locator('#quiet-watering h2').textContent(), expected['quiet-watering'][2]);
   assert.equal(await page.locator('.games a[href*="locale=en_US"]').count(), entries.length);
   assert.equal(await page.locator('.games a[href$="privacy-en.html"]').count(), entries.length);
   await page.locator('.hero .secondary').click();
@@ -139,7 +156,7 @@ try {
     const element = watering.locator(target);
     assert.equal(await element.evaluate(el => getComputedStyle(el).cursor), 'pointer');
     await element.click();
-    assert.equal(await details.locator('h2').textContent(), 'Quiet Watering');
+    assert.equal(await details.locator('h2').textContent(), expected['quiet-watering'][2]);
     assert.equal(await page.locator('#gallery[open]').count(), 0);
     await page.keyboard.press('Escape');
   }
