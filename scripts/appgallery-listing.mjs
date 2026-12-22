@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 
 // Pin each catalog entry to its Android package, independent of the store's display name.
 const packages = {
+  'copy-rally': 'com.yauheniyakavets.copyrally',
   'foxstep': 'com.yauheniyakavets.foxstep',
   'path-of-rain': 'com.yauheniyakavets.pathofrain',
   'suspicious-suitcase': 'com.yauheniyakavets.suspicioussuitcase',

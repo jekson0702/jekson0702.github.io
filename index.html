@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101014">
   <title data-en="Android puzzle and simulation games · Yauheni Yakavets">Игры для Android — головоломки и симуляторы · Евгений Яковец</title>
-  <meta name="description" content="«Лисий след», «Дорога дождя», «Подозрительный чемодан» и другие игры Евгения Яковца для Android. Посмотрите скриншоты и скачайте игры в AppGallery или RuStore."
-        data-content-en="Explore Foxstep, Path of Rain, Suspicious Suitcase and other Android games by Yauheni Yakavets. See screenshots and download games from AppGallery or RuStore.">
+  <meta name="description" content="«Тихая уборка», Copy Rally, «Лисий след» и другие игры Евгения Яковца для Android. Посмотрите скриншоты и скачайте игры в AppGallery или RuStore."
+        data-content-en="Explore Quiet Cleaning, Copy Rally, Foxstep and other Android games by Yauheni Yakavets. See screenshots and download games from AppGallery or RuStore.">
   <meta name="author" content="Евгений Яковец" data-content-en="Yauheni Yakavets">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="alternate" hreflang="ru" href="https://jekson0702.github.io/?lang=ru">
@@ -30,8 +30,8 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/yy.svg">
   <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script src="assets/gallery.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="assets/gallery.js?v=3" defer></script>
   <script src="site.js?v=2" defer></script>
 </head>
 <body>
@@ -101,6 +101,35 @@
       <!-- Android reads the raw HTML. Keep one article, plain h2, img class before local src
            and a single direct AppGallery link per game. See scripts/check-catalog.mjs. -->
       <div class="games">
+        <article class="game" id="quiet-cleaning" data-cover="3" data-landscape>
+          <button class="cover" aria-label="Скриншоты игры «Тихая уборка»">
+            <img class="game-icon" src="assets/quiet-cleaning.png" alt="Тихая уборка" width="384" height="384">
+          </button>
+          <div class="info">
+            <h2 data-en="Quiet Cleaning">Тихая уборка</h2>
+            <p class="genre" data-en="Simulation">Симулятор</p>
+            <p class="description" data-en="Make the kitchen shine, visit the bakery and trade your little brush for a floor scrubber.">Отмойте кухню до блеска, загляните в пекарню и смените маленькую щётку на поломоечную машину.</p>
+          </div>
+          <div class="stores">
+            <a class="store" href="https://appgallery.huawei.com/app/C119905503?locale=ru_RU"><img src="assets/appgallery.png" alt="">AppGallery</a>
+            <a class="store" href="https://www.rustore.ru/catalog/app/com.quietcleaning.game"><img src="assets/rustore.svg" alt="">RuStore</a>
+          </div>
+          <a class="privacy" href="/game-policies/quiet-cleaning/privacy.html" data-en="Privacy policy">Политика конфиденциальности</a>
+        </article>
+        <article class="game" id="copy-rally" data-cover="2" data-landscape>
+          <button class="cover" aria-label="Скриншоты игры «Copy Rally»">
+            <img class="game-icon" src="assets/copy-rally.png" alt="Copy Rally" width="216" height="216">
+          </button>
+          <div class="info">
+            <h2 data-en="Copy Rally">Copy Rally</h2>
+            <p class="genre" data-en="Puzzle">Головоломка</p>
+            <p class="description" data-en="Your pickup drives itself. Copy a wheel or extend the frame to get it over the rocks and to the flag.">Пикап едет сам. Скопируйте колесо или удлините раму, чтобы перебраться через камни и добраться до флага.</p>
+          </div>
+          <div class="stores">
+            <a class="store" href="https://appgallery.huawei.com/app/C120326727?locale=ru_RU"><img src="assets/appgallery.png" alt="">AppGallery</a>
+          </div>
+          <a class="privacy" href="/game-policies/copy-rally/privacy.html" data-en="Privacy policy">Политика конфиденциальности</a>
+        </article>
         <article class="game" id="foxstep" data-cover="1">
           <button class="cover" aria-label="Скриншоты игры «Лисий след»">
             <img class="game-icon" src="assets/foxstep.png" alt="Лисий след" width="384" height="384">
@@ -158,21 +187,6 @@
           </div>
           <a class="privacy" href="/game-policies/quiet-watering/privacy.html" data-en="Privacy policy">Политика конфиденциальности</a>
         </article>
-        <article class="game" id="quiet-cleaning" data-cover="3" data-landscape>
-          <button class="cover" aria-label="Скриншоты игры «Тихая уборка»">
-            <img class="game-icon" src="assets/quiet-cleaning.png" alt="Тихая уборка" width="512" height="512">
-          </button>
-          <div class="info">
-            <h2 data-en="Quiet Cleaning">Тихая уборка</h2>
-            <p class="genre" data-en="Simulation">Симулятор</p>
-            <p class="description" data-en="Make the kitchen shine, visit the bakery and trade your little brush for a floor scrubber.">Отмойте кухню до блеска, загляните в пекарню и смените маленькую щётку на поломоечную машину.</p>
-          </div>
-          <div class="stores">
-            <a class="store" href="https://appgallery.huawei.com/app/C119905503?locale=ru_RU"><img src="assets/appgallery.png" alt="">AppGallery</a>
-            <a class="store" href="https://www.rustore.ru/catalog/app/com.quietcleaning.game"><img src="assets/rustore.svg" alt="">RuStore</a>
-          </div>
-          <a class="privacy" href="/game-policies/quiet-cleaning/privacy.html" data-en="Privacy policy">Политика конфиденциальности</a>
-        </article>
         <article class="game" id="quiet-mowing" data-cover="1" data-landscape>
           <button class="cover" aria-label="Скриншоты игры «Тихий покос»">
             <img class="game-icon" src="assets/quiet-mowing.png" alt="Тихий покос" width="512" height="512">
@@ -226,6 +240,7 @@
     </div>
     <p id="details-description">
       <span class="intro"></span>
+      <span hidden data-more="copy-rally" data-en="Watch the replay to see where the truck got stuck. Try a spare wheel under the middle of the frame or fit a second engine for a steep climb.">Посмотрите повтор, чтобы понять, где застрял пикап. Попробуйте поставить дополнительное колесо под середину рамы или добавить второй мотор для крутого подъёма.</span>
       <span hidden data-more="foxstep" data-en="The trail lasts just one turn. Plan who moves first, then try a new puzzle each day after completing the first world.">След остаётся всего на один ход, поэтому важно решить, кто пойдёт первым. Пройдите первый мир, чтобы каждый день открывать новую головоломку.</span>
       <span hidden data-more="path-of-rain" data-en="Use the sun to melt ice and the wind to turn the mill. Spend the coins you earn on a cherry tree or a lantern for your garden.">Растопите лёд солнечным лучом и направьте ветер на крылья мельницы. На заработанные монеты посадите в саду вишню или поставьте фонарик у чайного домика.</span>
       <span hidden data-more="suspicious-suitcase" data-en="Each shift brings a new list of items to look for. Open a bag for a closer look or send it on its way. An unnecessary inspection can cost you points.">В каждой смене свой список запретов. Решите, открыть чемодан для проверки или отправить его дальше. За лишний досмотр можно потерять очки.</span>

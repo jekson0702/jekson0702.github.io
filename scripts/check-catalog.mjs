@@ -7,6 +7,7 @@ import { readListing } from './appgallery-listing.mjs';
 const site = new URL('../index.html', import.meta.url);
 const html = await readFile(site, 'utf8');
 const expected = {
+  'copy-rally': ['C120326727', 'Copy Rally', 'Copy Rally'],
   'foxstep': ['C120230253', 'Лисий след', 'Foxstep'],
   'quiet-watering': ['C119951893', 'Мой уютный сад', 'Cozy Garden Days'],
   'quiet-cleaning': ['C119905503', 'Тихая уборка', 'Quiet Cleaning'],
@@ -31,8 +32,8 @@ assert.equal(readListing(listing({ name: 'Quiet watering' }), garden, true).rena
 assert.throws(() => readListing(listing({ appid: 'C999' }), garden), /Unexpected AppGallery ID/);
 assert.throws(() => readListing(listing({ package: 'com.example.other' }), garden), /Unexpected Android package/);
 
-// The Kotlin reader only reads 262144 characters, and expects class before a local src.
-assert.ok(html.length < 262144);
+// Some Android readers cap the response in bytes, others in characters.
+assert.ok(Buffer.byteLength(html) <= 256 * 1024);
 const entries = [...html.matchAll(/<article\b[^>]*>(.*?)<\/article>/gis)].map(([card]) => {
   const heading = card.match(/<h[23]\b([^>]*)>(.*?)<\/h[23]>/is);
   const name = heading?.[2];
@@ -83,8 +84,11 @@ try {
   for (const { slug, id, icon } of entries) {
     const record = media[slug];
     assert.equal(record.id, id);
-    const png = await sharp(await readFile(new URL(icon, site))).metadata();
-    assert.ok(png.format === 'png' && png.width === png.height);
+    // Recommendation clients skip oversized icons even when browsers can display them.
+    const bytes = await readFile(new URL(icon, site));
+    assert.ok(bytes.length <= 512 * 1024, icon);
+    const png = await sharp(bytes).metadata();
+    assert.ok(png.format === 'png' && png.width === png.height && png.width <= 1024, icon);
     const landscape = await page.locator('#' + slug).evaluate(el => el.hasAttribute('data-landscape'));
     for (const [prefix, urls] of [['', record.images], ['en/', record.imagesEn]]) {
       assert.ok(urls.length > 0);
@@ -109,11 +113,19 @@ try {
   });
   for (const lang of ['ru', 'en']) {
     await page.locator('[data-lang=' + lang + ']').click();
-    assert.equal(await page.locator('.hero').getAttribute('data-game'), 'foxstep');
-    assert.equal(await page.locator('.hero h2.active').textContent(), lang === 'ru' ? 'Лисий след' : 'Foxstep');
+    assert.equal(await page.locator('.hero').getAttribute('data-game'), 'quiet-cleaning');
+    assert.equal(await page.locator('.hero h2.active').textContent(), lang === 'ru' ? 'Тихая уборка' : 'Quiet Cleaning');
+    await page.locator('.hero .primary').click();
+    const locale = lang === 'ru' ? 'ru_RU' : 'en_US';
+    assert.deepEqual(await page.locator('#download-game .store').evaluateAll(links => links.map(a => a.href)), [
+      'https://appgallery.huawei.com/app/C119905503?locale=' + locale,
+      'https://www.rustore.ru/catalog/app/com.quietcleaning.game'
+    ]);
+    await page.keyboard.press('Escape');
+    await page.locator('.steps [aria-label="Copy Rally"]').click();
     await page.locator('.hero .primary').click();
     assert.equal(await page.locator('#download-game .store').getAttribute('href'),
-      'https://appgallery.huawei.com/app/C120230253?locale=' + (lang === 'ru' ? 'ru_RU' : 'en_US'));
+      'https://appgallery.huawei.com/app/C120326727?locale=' + locale);
     await page.keyboard.press('Escape');
     await page.evaluate(denied => { window.denyCopy = denied; }, lang === 'en');
     await page.locator('.contact').click();
@@ -182,7 +194,7 @@ try {
     await page.goto(site.href + '?lang=' + lang);
     const url = home + '?lang=' + lang;
     assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), url);
-    assert.equal(await page.locator('.hero').getAttribute('data-game'), 'foxstep');
+    assert.equal(await page.locator('.hero').getAttribute('data-game'), 'quiet-cleaning');
     const data = await page.locator('script[type="application/ld+json"]').evaluateAll(
       scripts => scripts.map(script => JSON.parse(script.textContent)));
     const catalog = data.find(item => item['@type'] === 'CollectionPage');
